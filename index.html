@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Alliedcore Consultancy Ltd provides accounting, tax, compliance, bookkeeping, payroll, VAT and cloud accounting support for businesses and individuals in the UK." />
+  <title>Alliedcore Consultancy Ltd | Accounting, Tax & Compliance Services</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #0d0f14;
+      --ink-soft: #1a1d26;
+      --ink-mid: #252836;
+      --border: rgba(255,255,255,0.07);
+      --border-gold: rgba(196,158,90,0.3);
+      --gold: #c49e5a;
+      --gold-light: #e0c080;
+      --cream: #f5f0e8;
+      --cream-dim: rgba(245,240,232,0.7);
+      --white: #ffffff;
+      --muted: rgba(245,240,232,0.45);
+      --accent-line: 1px solid var(--border-gold);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--ink);
+      color: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─────────────────────────────────── */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.4rem 1rem;
+      border-bottom: 1px solid transparent;
+      transition: background 0.4s, border-color 0.4s, padding 0.3s;
+    }
+    .nav.scrolled {
+      background: rgba(13,15,20,0.95);
+      border-color: var(--border);
+      padding-top: 1rem;
+      padding-bottom: 1rem;
+      backdrop-filter: blur(16px);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0rem;
+      text-decoration: none;
+    }
+    .brand-logo-placeholder {
+      width: 38px; height: 38px;
+      border: 1px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .brand-logo-placeholder svg { width: 20px; height: 20px; fill: var(--gold); }
+    .brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 1000;
+      letter-spacing: 0.10em;
+      color: var(--cream);
+      text-transform: uppercase;
+      
+
+    }
+    .nav-links { display: flex; align-items: center; gap: 2.5rem; }
+    .nav-links a {
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      border: 1px solid var(--border-gold) !important;
+      padding: 0.55rem 1.4rem !important;
+      color: var(--gold) !important;
+      transition: background 0.2s, color 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--gold) !important; color: var(--ink) !important; }
+    .menu-toggle { display: none; background: none; border: none; color: var(--cream); font-size: 1.4rem; cursor: pointer; }
+
+    /* ─── HERO ────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 0 3.5rem;
+      gap: 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 70% at 80% 50%, rgba(196,158,90,0.07) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 50% at 20% 80%, rgba(196,158,90,0.04) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+      pointer-events: none;
+    }
+    .hero-left { position: relative; z-index: 1; padding-top: 7rem; padding-bottom: 5rem; }
+    .eyebrow {
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 1.6rem;
+    }
+    .eyebrow::before {
+      content: '';
+      display: block;
+      width: 32px; height: 1px;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+    .hero-left h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 4.5vw, 4.2rem);
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--cream);
+      margin-bottom: 1.6rem;
+      letter-spacing: -0.01em;
+    }
+    .hero-left h1 em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+    .hero-subtext {
+      font-size: 0.95rem;
+      color: var(--muted);
+      max-width: 460px;
+      margin-bottom: 2.6rem;
+      line-height: 1.8;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--ink);
+      padding: 0.85rem 2rem;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: background 0.2s, transform 0.2s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+    .btn-secondary {
+      border: 1px solid var(--border-gold);
+      color: var(--gold);
+      padding: 0.85rem 2rem;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: background 0.2s, color 0.2s;
+      display: inline-block;
+    }
+    .btn-secondary:hover { background: rgba(196,158,90,0.1); }
+
+    /* hero right panel */
+    .hero-right {
+      position: relative;
+      z-index: 1;
+      padding-top: 7rem;
+      padding-bottom: 5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    .hero-panel {
+      border: 1px solid var(--border);
+      padding: 2rem 2.2rem;
+      background: rgba(255,255,255,0.02);
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s;
+    }
+    .hero-panel:hover { border-color: var(--border-gold); }
+    .hero-panel::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px; height: 100%;
+      background: var(--gold);
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform 0.4s;
+    }
+    .hero-panel:hover::before { transform: scaleY(1); }
+    .hero-panel h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--cream);
+      margin-bottom: 0.8rem;
+    }
+    .service-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .service-tag {
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.7rem;
+      text-transform: uppercase;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .hero-panel:hover .service-tag { border-color: var(--border-gold); color: var(--cream-dim); }
+
+    /* scroll indicator */
+    .scroll-cue {
+      position: absolute;
+      bottom: 2.5rem; left: 3.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      z-index: 1;
+    }
+    .scroll-line {
+      width: 40px; height: 1px;
+      background: var(--muted);
+      position: relative;
+      overflow: hidden;
+    }
+    .scroll-line::after {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: var(--gold);
+      animation: slide 2s ease-in-out infinite;
+    }
+    @keyframes slide { 0% { left: -100%; } 100% { left: 100%; } }
+
+    /* ─── SECTION BASE ────────────────────────── */
+    section { padding: 7rem 3.5rem; position: relative; }
+    .alt-bg { background: var(--ink-soft); }
+    .section-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 4rem;
+      gap: 2rem;
+    }
+    .section-top h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 300;
+      line-height: 1.2;
+      color: var(--cream);
+      max-width: 560px;
+    }
+    .section-top p { font-size: 0.85rem; color: var(--muted); max-width: 320px; text-align: right; line-height: 1.7; }
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin-bottom: 1rem;
+    }
+    .section-label::before { content: ''; display: block; width: 24px; height: 1px; background: var(--gold); }
+
+    /* ─── WHO WE HELP ─────────────────────────── */
+    .client-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--border);
+    }
+    .client-cell {
+      padding: 2.4rem 2rem;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+      cursor: default;
+    }
+    .client-cell:nth-child(3n) { border-right: none; }
+    .client-cell:nth-child(4), .client-cell:nth-child(5), .client-cell:nth-child(6) { border-bottom: none; }
+    .client-cell:hover { background: rgba(196,158,90,0.04); }
+    .client-cell::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s;
+    }
+    .client-cell:hover::after { transform: scaleX(1); }
+    .client-abbr {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-weight: 300;
+      color: rgba(196,158,90,0.2);
+      line-height: 1;
+      margin-bottom: 1rem;
+      transition: color 0.3s;
+    }
+    .client-cell:hover .client-abbr { color: rgba(196,158,90,0.5); }
+    .client-cell h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--cream);
+      margin-bottom: 0.6rem;
+    }
+    .client-cell p { font-size: 0.85rem; color: var(--muted); line-height: 1.75; }
+
+    /* ─── SERVICES ────────────────────────────── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      background: var(--border);
+    }
+    .service-block {
+      background: var(--ink-soft);
+      padding: 2.8rem 2.4rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+    }
+    .service-block:hover { background: var(--ink-mid); }
+    .service-block-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4rem;
+      font-weight: 300;
+      color: rgba(196,158,90,0.12);
+      line-height: 1;
+      margin-bottom: 1.2rem;
+      transition: color 0.3s;
+    }
+    .service-block:hover .service-block-num { color: rgba(196,158,90,0.25); }
+    .service-block h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: var(--cream);
+      margin-bottom: 1.4rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-gold);
+    }
+    .service-block ul { list-style: none; }
+    .service-block ul li {
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding: 0.45rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      transition: color 0.2s;
+    }
+    .service-block:hover ul li { color: var(--cream-dim); }
+    .service-block ul li::before {
+      content: '';
+      width: 4px; height: 4px;
+      background: var(--gold);
+      flex-shrink: 0;
+      opacity: 0.5;
+    }
+    .service-block ul li:last-child { border-bottom: none; }
+
+    /* ─── PACKAGES ────────────────────────────── */
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+    .package {
+      border: 1px solid var(--border);
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .package:hover { border-color: var(--border-gold); transform: translateY(-3px); }
+    .package-tag {
+      display: inline-block;
+      background: rgba(196,158,90,0.15);
+      border: 1px solid var(--border-gold);
+      color: var(--gold);
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.7rem;
+      margin-bottom: 1.4rem;
+    }
+    .package h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: var(--cream);
+      margin-bottom: 0.7rem;
+    }
+    .package > p { font-size: 0.85rem; color: var(--muted); margin-bottom: 1.6rem; line-height: 1.75; }
+    .package ul { list-style: none; }
+    .package ul li {
+      font-size: 0.83rem;
+      color: var(--muted);
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+    .package ul li::before {
+      content: '✓';
+      color: var(--gold);
+      font-size: 0.75rem;
+      flex-shrink: 0;
+    }
+    .package ul li:last-child { border-bottom: none; }
+
+    /* ─── COMPANIES HOUSE ─────────────────────── */
+    .ch-steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0;
+      border: 1px solid var(--border);
+    }
+    .ch-step {
+      padding: 2.5rem 1.8rem;
+      border-right: 1px solid var(--border);
+      position: relative;
+      transition: background 0.3s;
+    }
+    .ch-step:last-child { border-right: none; }
+    .ch-step:hover { background: rgba(196,158,90,0.04); }
+    .ch-step-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      font-weight: 300;
+      color: rgba(196,158,90,0.15);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+    .ch-step h4 {
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--cream);
+      margin-bottom: 0.6rem;
+      text-transform: uppercase;
+    }
+    .ch-step p { font-size: 0.82rem; color: var(--muted); line-height: 1.7; }
+
+    /* ─── CLOUD ───────────────────────────────── */
+    .cloud-section {
+      background: var(--ink-soft);
+      position: relative;
+      overflow: hidden;
+    }
+    .cloud-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 50% 80% at 80% 50%, rgba(196,158,90,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .cloud-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .cloud-left h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3vw, 2.8rem);
+      font-weight: 300;
+      color: var(--cream);
+      margin-bottom: 1.2rem;
+      line-height: 1.2;
+    }
+    .cloud-left p { font-size: 0.9rem; color: var(--muted); line-height: 1.8; }
+    .cloud-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+    }
+    .cloud-feat {
+      background: var(--ink-mid);
+      padding: 1.6rem 1.8rem;
+      font-size: 0.8rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: background 0.2s, color 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+    .cloud-feat::before { content: ''; width: 5px; height: 5px; background: var(--gold); flex-shrink: 0; opacity: 0.5; }
+    .cloud-feat:hover { background: rgba(196,158,90,0.08); color: var(--cream); }
+
+    /* ─── HOW WE WORK ─────────────────────────── */
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      position: relative;
+    }
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 2.2rem;
+      left: calc(12.5% + 1rem);
+      right: calc(12.5% + 1rem);
+      height: 1px;
+      background: linear-gradient(90deg, var(--gold), rgba(196,158,90,0.2));
+    }
+    .process-step {
+      padding: 0 2rem 2rem;
+      text-align: center;
+    }
+    .process-num {
+      width: 4rem; height: 4rem;
+      border: 1px solid var(--border-gold);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 300;
+      color: var(--gold);
+      margin: 0 auto 1.8rem;
+      position: relative;
+      background: var(--ink);
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .process-step:hover .process-num { background: rgba(196,158,90,0.12); border-color: var(--gold); }
+    .process-step h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--cream);
+      margin-bottom: 0.6rem;
+    }
+    .process-step p { font-size: 0.83rem; color: var(--muted); line-height: 1.75; }
+
+    /* ─── WHY US ──────────────────────────────── */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .why-card {
+      padding: 2.2rem;
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s;
+    }
+    .why-card:hover { border-color: var(--border-gold); }
+    .why-icon {
+      width: 2.5rem; height: 2.5rem;
+      border: 1px solid var(--border-gold);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.4rem;
+      color: var(--gold);
+      font-size: 1rem;
+    }
+    .why-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--cream);
+      margin-bottom: 0.6rem;
+    }
+    .why-card p { font-size: 0.84rem; color: var(--muted); line-height: 1.75; }
+
+    /* ─── CONTACT ─────────────────────────────── */
+    .contact-section {
+      background: var(--ink-soft);
+      position: relative;
+      overflow: hidden;
+    }
+    .contact-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 60% at 50% 100%, rgba(196,158,90,0.07) 0%, transparent 70%);
+    }
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .contact-left h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3vw, 3rem);
+      font-weight: 300;
+      color: var(--cream);
+      margin-bottom: 1rem;
+      line-height: 1.15;
+    }
+    .contact-left p { font-size: 0.9rem; color: var(--muted); line-height: 1.8; }
+    .contact-right { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-item {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border);
+      padding: 1.5rem 2rem;
+      text-decoration: none;
+      transition: border-color 0.3s, background 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .contact-item:hover { border-color: var(--border-gold); background: rgba(196,158,90,0.04); }
+    .contact-item::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px; height: 100%;
+      background: var(--gold);
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform 0.35s;
+    }
+    .contact-item:hover::before { transform: scaleY(1); }
+    .contact-item-label {
+      font-size: 0.66rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.3rem;
+    }
+    .contact-item-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--cream);
+    }
+
+    /* ─── FOOTER ──────────────────────────────── */
+    footer {
+      background: var(--ink);
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 3.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    footer p { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; }
+    .footer-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    /* ─── DIVIDER ─────────────────────────────── */
+    .gold-rule {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0.3;
+      margin: 0;
+      border: none;
+    }
+
+    /* ─── ANIMATIONS ──────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    /* ─── RESPONSIVE ──────────────────────────── */
+    @media (max-width: 1024px) {
+      .hero, .cloud-inner, .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .hero { padding-top: 6rem; }
+      .hero-right { padding-top: 0; }
+      .client-grid { grid-template-columns: repeat(2, 1fr); }
+      .client-cell:nth-child(2n) { border-right: none; }
+      .client-cell:nth-child(3n) { border-right: 1px solid var(--border); }
+      .client-cell:nth-child(5), .client-cell:nth-child(6) { border-bottom: none; }
+      .client-cell:nth-child(4) { border-bottom: 1px solid var(--border); }
+      .ch-steps { grid-template-columns: repeat(3, 1fr); flex-wrap: wrap; }
+      .ch-step { border-bottom: 1px solid var(--border); }
+      .process-steps { grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+      .process-steps::before { display: none; }
+    }
+    @media (max-width: 768px) {
+      section { padding: 5rem 1.5rem; }
+      .nav { padding: 1.2rem 1.5rem; }
+      .nav-links { display: none; flex-direction: column; gap: 1.5rem; position: fixed; inset: 0; background: rgba(13,15,20,0.98); align-items: center; justify-content: center; z-index: 99; }
+      .nav-links.open { display: flex; }
+      .menu-toggle { display: block; z-index: 100; position: relative; }
+      .hero { padding: 6rem 1.5rem 4rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      .packages-grid { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+      .client-grid { grid-template-columns: 1fr 1fr; }
+      .ch-steps { grid-template-columns: 1fr 1fr; }
+      .process-steps { grid-template-columns: 1fr; }
+      .section-top { flex-direction: column; }
+      .section-top p { text-align: left; }
+      footer { flex-direction: column; text-align: center; }
+    }
+    .site-logo {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+}
+  
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+<nav class="nav" id="mainNav">
+  <a href="#home" class="brand">
+    <img src="logo.png" alt="Alliedcore Consultancy Ltd logo" class="site-logo" />
+    <span class="brand-name">Alliedcore</span>
+  </a>
+
+  <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu">☰</button>
+
+  <div class="nav-links" id="navLinks">
+    <a href="#services">Services</a>
+    <a href="#packages">Packages</a>
+    <a href="#cloud">Cloud</a>
+    <a href="#why-us">Why Us</a>
+    <a href="#contact" class="nav-cta">Get in touch</a>
+  </div>
+</nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-grid-bg"></div>
+
+    <div class="hero-left">
+      <p class="eyebrow">Accounting · Tax · Compliance</p>
+      <h1>Tailor-made financial services for <em>growing businesses</em> and individuals.</h1>
+      <p class="hero-subtext">
+        Practical, clear and responsive support for sole traders, limited companies,
+        landlords, contractors, SMEs and individual taxpayers across the UK.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Book a consultation</a>
+        <a href="#services" class="btn-secondary">Explore services</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-panel">
+        <h3>Compliance & Filings</h3>
+        <div class="service-tags">
+          <span class="service-tag">Annual Accounts</span>
+          <span class="service-tag">Self Assessment</span>
+          <span class="service-tag">Corporation Tax</span>
+          <span class="service-tag">Confirmation Statements</span>
+        </div>
+      </div>
+      <div class="hero-panel">
+        <h3>Finance Operations</h3>
+        <div class="service-tags">
+          <span class="service-tag">Bookkeeping</span>
+          <span class="service-tag">Payroll & Pension</span>
+          <span class="service-tag">VAT Returns</span>
+          <span class="service-tag">Bank Reconciliation</span>
+        </div>
+      </div>
+      <div class="hero-panel">
+        <h3>Advisory & Planning</h3>
+        <div class="service-tags">
+          <span class="service-tag">Tax Optimisation</span>
+          <span class="service-tag">Dividend Planning</span>
+          <span class="service-tag">Cashflow Support</span>
+          <span class="service-tag">HMRC Correspondence</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-cue">
+      <div class="scroll-line"></div>
+      Scroll to explore
+    </div>
+  </section>
+
+  <hr class="gold-rule">
+
+  <!-- WHO WE HELP -->
+  <section id="who-we-help">
+    <div class="section-top reveal">
+      <div>
+        <p class="section-label">Who we help</p>
+        <h2>Flexible support for every stage of business.</h2>
+      </div>
+      <p>From self-employed professionals to growing SMEs — we tailor our approach to your structure and goals.</p>
+    </div>
+
+    <div class="client-grid reveal">
+      <div class="client-cell">
+        <div class="client-abbr">ST</div>
+        <h3>Sole Traders</h3>
+        <p>Bookkeeping, self assessment and practical tax support for self-employed professionals.</p>
+      </div>
+      <div class="client-cell">
+        <div class="client-abbr">LTD</div>
+        <h3>Limited Companies</h3>
+        <p>Year-end accounts, corporation tax, payroll, VAT and Companies House compliance.</p>
+      </div>
+      <div class="client-cell">
+        <div class="client-abbr">LL</div>
+        <h3>Landlords</h3>
+        <p>Property income reporting, allowable expenses and rental portfolio tax planning.</p>
+      </div>
+      <div class="client-cell">
+        <div class="client-abbr">CON</div>
+        <h3>Contractors</h3>
+        <p>Efficient accounting support for directors, freelancers and consultants.</p>
+      </div>
+      <div class="client-cell">
+        <div class="client-abbr">SME</div>
+        <h3>Growing SMEs</h3>
+        <p>Management accounts, cashflow visibility and finance process support as you scale.</p>
+      </div>
+      <div class="client-cell">
+        <div class="client-abbr">IND</div>
+        <h3>Individuals</h3>
+        <p>Personal tax returns, capital gains support and help with HMRC queries.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="gold-rule">
+
+  <!-- SERVICES -->
+  <section class="alt-bg" id="services">
+    <div class="section-top reveal">
+      <div>
+        <p class="section-label">Our services</p>
+        <h2>A balanced mix of compliance, reporting and advisory.</h2>
+      </div>
+      <p>Every engagement is scoped to what you actually need — no unnecessary add-ons.</p>
+    </div>
+
+    <div class="services-grid reveal">
+      <div class="service-block">
+        <div class="service-block-num">01</div>
+        <h3>Compliance & Filings</h3>
+        <ul>
+          <li>Annual accounts</li>
+          <li>Self assessment tax returns</li>
+          <li>Corporation tax returns</li>
+          <li>Confirmation statements</li>
+          <li>Statutory filings</li>
+        </ul>
+      </div>
+      <div class="service-block">
+        <div class="service-block-num">02</div>
+        <h3>Finance Operations</h3>
+        <ul>
+          <li>Bookkeeping</li>
+          <li>Bank reconciliations</li>
+          <li>Payroll and pension submissions</li>
+          <li>VAT registration and returns</li>
+          <li>Cloud accounting software support</li>
+        </ul>
+      </div>
+      <div class="service-block">
+        <div class="service-block-num">03</div>
+        <h3>Advisory & Planning</h3>
+        <ul>
+          <li>Cashflow and budgeting support</li>
+          <li>Director salary and dividend planning</li>
+          <li>Tax optimisation support</li>
+          <li>HMRC correspondence support</li>
+          <li>Practical business guidance</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <hr class="gold-rule">
+
+  <!-- PACKAGES -->
+  <section id="packages">
+    <div class="section-top reveal">
+      <div>
+        <p class="section-label">Popular packages</p>
+        <h2>Fixed-fee packages, tailored around your needs.</h2>
+      </div>
+      <p>Transparent pricing with a clear scope — so you always know what you're getting.</p>
+    </div>
+
+    <div class="packages-grid">
+      <div class="package reveal reveal-delay-1">
+        <div class="package-tag">Sole Trader</div>
+        <h3>Sole Trader Package</h3>
+        <p>For self-employed professionals who want clean records and an accurate tax return.</p>
+        <ul>
+          <li>Bookkeeping review</li>
+          <li>Year-end profit summary</li>
+          <li>Self assessment filing</li>
+          <li>HMRC filing reminders</li>
+        </ul>
+      </div>
+      <div class="package reveal reveal-delay-2">
+        <div class="package-tag">Limited Company</div>
+        <h3>Limited Company Package</h3>
+        <p>A full compliance package for directors who want reliable year-round support.</p>
+        <ul>
+          <li>Annual accounts</li>
+          <li>Corporation tax return</li>
+          <li>Companies House filings</li>
+          <li>Director payroll support</li>
+        </ul>
+      </div>
+      <div class="package reveal reveal-delay-3">
+        <div class="package-tag">Landlord</div>
+        <h3>Landlord Package</h3>
+        <p>Property-focused support to help landlords report rental income accurately.</p>
+        <ul>
+          <li>Rental income schedules</li>
+          <li>Allowable expense review</li>
+          <li>Self assessment support</li>
+          <li>Capital gains overview</li>
+        </ul>
+      </div>
+      <div class="package reveal reveal-delay-4">
+        <div class="package-tag">CIS Contractor</div>
+        <h3>CIS Contractor Package</h3>
+        <p>CIS contractor-focused accounting that handles admin while you focus on projects.</p>
+        <ul>
+          <li>Monthly bookkeeping</li>
+          <li>VAT and payroll support</li>
+          <li>Year-end accounts</li>
+          <li>Monthly CIS payslips and submissions</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <hr class="gold-rule">
+
+  <!-- COMPANIES HOUSE -->
+  <section class="alt-bg" id="company-house">
+    <div class="section-top reveal">
+      <div>
+        <p class="section-label">Company administration</p>
+        <h2>Practical support for company administration needs.</h2>
+      </div>
+      <p>From incorporation through to structural changes — we handle the paperwork.</p>
+    </div>
+
+    <div class="ch-steps reveal">
+      <div class="ch-step">
+        <div class="ch-step-num">01</div>
+        <h4>Ltd Company Setup</h4>
+        <p>Company incorporation support with the key details needed for registration.</p>
+      </div>
+      <div class="ch-step">
+        <div class="ch-step-num">02</div>
+        <h4>PAYE Registration</h4>
+        <p>Employer registration support to help set up payroll with HMRC.</p>
+      </div>
+      <div class="ch-step">
+        <div class="ch-step-num">03</div>
+        <h4>VAT Registration</h4>
+        <p>VAT registration assistance for new businesses and growing companies.</p>
+      </div>
+      <div class="ch-step">
+        <div class="ch-step-num">04</div>
+        <h4>Share Transfer</h4>
+        <p>Guidance with share transfer paperwork and company record updates.</p>
+      </div>
+      <div class="ch-step">
+        <div class="ch-step-num">05</div>
+        <h4>Directorship Change</h4>
+        <p>Support with director appointment or resignation updates.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="gold-rule">
+
+  <!-- CLOUD -->
+  <section class="cloud-section" id="cloud">
+    <div class="cloud-inner">
+      <div class="cloud-left reveal">
+        <p class="section-label">Cloud accounting</p>
+        <h2>Work smarter with cloud-based accounting support.</h2>
+        <p>
+          View live books, dashboards and reports anytime, anywhere. We support cloud
+          accounting workflows using tools such as Xero and QuickBooks to reduce admin
+          and improve financial visibility across your business.
+        </p>
+      </div>
+      <div class="cloud-features reveal reveal-delay-2">
+        <div class="cloud-feat">Real-time access</div>
+        <div class="cloud-feat">Automation</div>
+        <div class="cloud-feat">Collaboration</div>
+        <div class="cloud-feat">Integration</div>
+        <div class="cloud-feat">Reporting</div>
+        <div class="cloud-feat">Security</div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="gold-rule">
+
+  <!-- HOW WE WORK -->
+  <section id="how-we-work">
+    <div class="section-top reveal">
+      <div>
+        <p class="section-label">How we work</p>
+        <h2>A clear service journey from onboarding to ongoing support.</h2>
+      </div>
+      <p>A structured approach that gives you clarity at every step.</p>
+    </div>
+
+    <div class="process-steps">
+      <div class="process-step reveal reveal-delay-1">
+        <div class="process-num">01</div>
+        <h3>Discover</h3>
+        <p>We understand your structure, current records and the support you need.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-2">
+        <div class="process-num">02</div>
+        <h3>Onboard</h3>
+        <p>We collect information, set up access and agree your package scope.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-3">
+        <div class="process-num">03</div>
+        <h3>Deliver</h3>
+        <p>We manage records, deadlines, returns and filings with a clear workflow.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-4">
+        <div class="process-num">04</div>
+        <h3>Review</h3>
+        <p>We provide recommendations, reminders and planning options proactively.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="gold-rule">
+
+  <!-- WHY US -->
+  <section class="alt-bg" id="why-us">
+    <div class="section-top reveal">
+      <div>
+        <p class="section-label">Why Alliedcore</p>
+        <h2>Clear advice, responsive service and reliable compliance.</h2>
+      </div>
+      <p>A service style built around trust, continuity and long-term value.</p>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-card reveal reveal-delay-1">
+        <div class="why-icon">◈</div>
+        <h3>Clarity</h3>
+        <p>Plain advice and practical explanations clients can actually use — no jargon.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-2">
+        <div class="why-icon">◎</div>
+        <h3>Responsiveness</h3>
+        <p>Fast answers, deadline reminders and proactive support when you need it.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-3">
+        <div class="why-icon">⟐</div>
+        <h3>Flexibility</h3>
+        <p>Year-end only, monthly compliance or full ongoing advisory — your choice.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-1">
+        <div class="why-icon">◇</div>
+        <h3>Technology</h3>
+        <p>Cloud accounting workflows that reduce admin and improve visibility.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-2">
+        <div class="why-icon">◉</div>
+        <h3>Confidence</h3>
+        <p>Reliable filings and organised records to help clients stay compliant.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-3">
+        <div class="why-icon">⬡</div>
+        <h3>Relationships</h3>
+        <p>A service style built around trust, continuity and long-term value.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="gold-rule">
+
+  <!-- CONTACT -->
+  <section class="contact-section" id="contact">
+    <div class="contact-inner">
+      <div class="contact-left reveal">
+        <p class="section-label">Contact us</p>
+        <h2>Ready to discuss your accounting or tax support?</h2>
+        <p>
+          Speak with Alliedcore Consultancy Ltd and explore the right package for your needs.
+          We respond promptly and are happy to advise without obligation.
+        </p>
+      </div>
+      <div class="contact-right reveal reveal-delay-2">
+        <a href="mailto:contact@alliedcore.co.uk" class="contact-item">
+          <span class="contact-item-label">Email</span>
+          <span class="contact-item-value">contact@alliedcore.co.uk</span>
+        </a>
+        <a href="tel:+447417470399" class="contact-item">
+          <span class="contact-item-label">Phone</span>
+          <span class="contact-item-value">07417 470399</span>
+        </a>
+        <a href="tel:+447466494546" class="contact-item">
+          <span class="contact-item-label">Phone</span>
+          <span class="contact-item-value">07466 494546</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p class="footer-brand">Alliedcore Consultancy Ltd</p>
+    <p>© <span id="year"></span> Alliedcore Consultancy Ltd. All rights reserved.</p>
+    <p>Accounting, tax and compliance services for UK businesses and individuals.</p>
+  </footer>
+
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Nav scroll state
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // Mobile nav
+    const toggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    toggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+      toggle.textContent = navLinks.classList.contains('open') ? '✕' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        toggle.textContent = '☰';
+      });
+    });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
